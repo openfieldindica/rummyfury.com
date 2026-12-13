@@ -1,0 +1,35 @@
+main.legal {
+  max-width: 48rem;
+  padding-block: 2rem;
+}
+main form:not([hidden]),
+#result:not([hidden]) {
+  display: grid;
+  justify-items: start;
+  gap: 0.8rem;
+  margin-block: 1.5rem;
+}
+main input:not([type="checkbox"]) {
+  font: inherit;
+  padding: 0.7rem;
+  border: 1px solid #426780;
+  border-radius: 0.35rem;
+  max-width: 100%;
+}
+main button {
+  font: inherit;
+  padding: 0.7rem 1.1rem;
+  cursor: pointer;
+  border-radius: 0.4rem;
+  background: #07345d;
+  color: white;
+  border: 0;
+}
+main button:disabled {
+  opacity: 0.55;
+}
+main button:focus-visible,
+main input:focus-visible {
+  outline: 3px solid #ce7725;
+  outline-offset: 2px;
+}

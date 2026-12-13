@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src https://rummyfury-staging-api.onrender.com; script-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'"
+    />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Staging · Delete your account — RummyFury</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/delete-account/deletion.css" />
+    <script defer src="/delete-account/deletion.js"></script>
+  </head>
+  <body class="rummyfury" data-environment="staging">
+    <header>
+      <div class="wrap header-inner">
+        <a href="/"
+          ><img
+            class="brand-image"
+            src="/assets/rummyfury-logo.png"
+            alt="RummyFury"
+            width="190"
+            height="67"
+        /></a>
+      </div>
+    </header>
+    <main class="wrap legal">
+      <h1>Delete your staging RummyFury account</h1>
+      <p>
+        Confirming signs you out on every device and closes access to your games
+        and unused coins. Your profile, registered phone link and devices will
+        be removed. We keep purchase and coin ledger records. Games and
+        purchases that are still settling can delay completion.
+      </p>
+      <p>
+        Use your registered Indian mobile number to request deletion or recover
+        the status of a pending request. If you play as a guest or no longer
+        have access to your number,
+        <a
+          href="mailto:grievance@perifury.com?subject=RummyFury%20account%20deletion"
+          >contact deletion support</a
+        >
+        for ownership verification.
+      </p>
+      <form id="identify">
+        <label for="phone">Registered mobile number (+91)</label
+        ><input
+          id="phone"
+          type="tel"
+          maxlength="10"
+          pattern="[6-9][0-9]{9}"
+          required
+          autocomplete="tel-national"
+        /><button>Send verification code</button>
+      </form>
+      <form id="verify" hidden>
+        <label for="code">Six-digit SMS code</label
+        ><input
+          id="code"
+          inputmode="numeric"
+          maxlength="6"
+          pattern="[0-9]{6}"
+          required
+          autocomplete="one-time-code"
+        /><button>Verify code</button
+        ><button type="button" id="resend">Resend code</button
+        ><button type="button" id="change">Change number</button>
+      </form>
+      <form id="confirm" hidden>
+        <label
+          ><input type="checkbox" id="coins" required /> I understand that all
+          unused coins, including purchased coins, become inaccessible.</label
+        ><button>Confirm account deletion</button>
+      </form>
+      <section id="result" hidden>
+        <h2>Deletion request</h2>
+        <p id="reference"></p>
+        <p id="state"></p>
+        <button id="refresh" type="button">Check status</button>
+      </section>
+      <p id="message" role="status" aria-live="polite"></p>
+      <noscript
+        >Enable JavaScript to verify by phone, or contact deletion support using
+        the link above.</noscript
+      >
+    </main>
+  </body>
+</html>
