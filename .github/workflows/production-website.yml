@@ -1,0 +1,46 @@
+name: Production website artifact
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/package-release.py "$RUNNER_TEMP/website.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: website
+          path: ${{ runner.temp }}/website.zip
+  publish:
+    needs: package
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor_id == '54983831' && github.triggering_actor == 'amit-js'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: website
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_WEBSITE_BUILD_ROLE }}
+          aws-region: ap-south-1
+          allowed-account-ids: ${{ vars.AWS_ACCOUNT_ID }}
+      - name: Publish the reviewed candidate
+        env:
+          ARTIFACT_BUCKET: ${{ vars.AWS_ARTIFACT_BUCKET }}
+        run: |
+          set -euo pipefail
+          prefix="website/$GITHUB_SHA/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          bucket="$ARTIFACT_BUCKET"
+          sha=$(sha256sum website.zip | cut -d' ' -f1)
+          aws s3api put-object --bucket "$bucket" --key "$prefix/website.zip" --body website.zip --if-none-match '*'
+          jq -n --arg sha "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" --arg prefix "$prefix" --arg digest "$sha" '{sha:$sha,run:$run,prefix:$prefix,website_sha256:$digest}' > manifest.json
+          aws s3api put-object --bucket "$bucket" --key "$prefix/manifest.json" --body manifest.json --if-none-match '*'
+          cat manifest.json >> "$GITHUB_STEP_SUMMARY"
